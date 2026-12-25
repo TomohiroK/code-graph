@@ -1,0 +1,29 @@
+{
+  "repositories": [
+    {
+      "id": "web",
+      "path": "../../webfront2020",
+      "start": "release/web2024",
+      "prBase": "staging2025-latest",
+      "profile": "php",
+      "image": "code-graph/webfront-tests:local",
+      "testArgs": ["--testsuite", "Unit"]
+    },
+    {
+      "id": "api",
+      "path": "../../bridgenote-api-rust",
+      "start": "main",
+      "prBase": "develop",
+      "profile": "rust",
+      "image": "code-graph/api-tests:local",
+      "timeoutSeconds": 1200
+    }
+  ],
+  "benchmark": {
+    "repo": "web",
+    "command": ["php", "/opt/bench/compare.php"],
+    "warmup": 1,
+    "samples": 5,
+    "minImprovementPercent": 0
+  }
+}
